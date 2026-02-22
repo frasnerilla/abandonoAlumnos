@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Idioma de la página -->
+<head>
+  <meta charset="utf-8" /> <!-- Codificación de caracteres (tildes, ñ, etc.) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Para que se vea bien en móvil -->
+  <title>Predicción por audio</title>
+
+  <!-- En Flask, los archivos CSS/JS se suelen guardar en la carpeta /static -->
+  <!-- url_for('static', filename='...') genera la ruta correcta (sirve en local y en remoto) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+
+  <!-- Cargamos el JS desde static (mejor ponerlo con defer para que no falle antes de cargar el DOM) -->
+  <script src="{{ url_for('static', filename='index.js') }}" defer></script>
+</head>
+
+<body>
+  <div class="card"> <!-- Contenedor principal -->
+
+    <h1>Predicción de abandono desde audio</h1>
+    <p class="muted">
+      Selecciona un audio y pulsa “Predecir”.
+      (El servidor transcribe el audio y calcula la predicción).
+    </p>
+
+    <div class="row">
+      <!-- Input para subir el archivo de audio -->
+      <input id="audio" type="file" accept=".wav,.mp3,.m4a,audio/*" />
+
+      <!-- Botón que usa el JS para lanzar la petición al servidor -->
+      <button id="btn">Predecir</button>
+
+      <!-- Texto de estado (Procesando, Hecho, etc.) -->
+      <span id="status" class="muted"></span>
+    </div>
+
+    <!-- Aquí se muestran errores si algo falla -->
+    <div id="error" class="err"></div>
+
+    <!-- Tabla donde el JS rellena los resultados -->
+    <table>
+      <tr><td>Edad</td><td id="edad">—</td></tr>
+      <tr><td>Faltas</td><td id="faltas">—</td></tr>
+      <tr><td>Nota</td><td id="nota">—</td></tr>
+      <tr><td>Repite</td><td id="repite">—</td></tr>
+      <tr><td>Trabaja</td><td id="trabaja">—</td></tr>
+      <tr><td>Horas</td><td id="horas">—</td></tr>
+      <tr><td>Motivación</td><td id="motivacion">—</td></tr>
+    </table>
+
+    <!-- Caja final donde se muestra ABANDONO: ALTA/BAJA -->
+    <div id="pred" class="pred">—</div>
+
+  </div>
+</body>
+</html>
